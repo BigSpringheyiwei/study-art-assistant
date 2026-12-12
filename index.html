@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#233b35"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<title>每日计划助手</title>
+<style>
+:root{--bg:#f4f3ed;--card:#fffefa;--ink:#263630;--muted:#718078;--green:#315b4b;--line:#e6e6dc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif}
+header{padding:26px 20px 22px;background:var(--green);color:white;border-radius:0 0 24px 24px}h1{font-size:25px;margin:8px 0}header p{font-size:13px;color:#dce9e1;margin:0}main{max-width:680px;margin:auto;padding:14px 14px 35px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 4px 16px #253b3010}
+h2{font-size:16px;margin:0 0 12px}.muted{font-size:12px;color:var(--muted)}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.schedule{display:grid;grid-template-columns:1fr 1fr;gap:10px}.slot{background:#f1f4ee;border-radius:14px;padding:13px}.slot strong{display:block;font-size:21px;margin:5px 0}
+.pill{font-size:11px;background:#e8eee8;color:var(--green);padding:5px 9px;border-radius:20px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 6px}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:white;color:var(--ink);font:inherit;font-size:14px}
+textarea{min-height:82px}button{border:0;border-radius:12px;padding:12px 15px;background:var(--green);color:white;font-weight:650;font-size:14px}
+button.secondary{background:#edf1eb;color:var(--green)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.task{display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{width:19px;height:19px;padding:0;margin:2px 0;accent-color:var(--green)}.task.done .taskname{text-decoration:line-through;color:#929c95}
+.taskname{font-size:14px;font-weight:600}.taskmeta{font-size:12px;color:var(--muted);margin-top:3px}
+.progress{height:8px;background:#e9ece5;border-radius:20px;overflow:hidden;margin-top:9px}.bar{height:100%;background:#6c9b7d;width:0}
+.notice{font-size:12px;line-height:1.6;color:var(--muted);background:#f4f5ef;padding:11px;border-radius:12px}footer{text-align:center;color:var(--muted);font-size:11px;padding:12px}
+</style></head><body>
+<header><div style="font-size:12px;letter-spacing:1px;opacity:.8">YOUR DAILY COMPANION</div><h1>每日计划助手 🌱</h1><p>把学习和画画，变成每天一点点的积累。</p><div id="today" style="font-size:13px;margin-top:15px;color:#e8f0eb"></div></header>
+<main>
+<section class="card"><div class="row"><h2>你的固定空闲时间</h2><span class="pill">每周安排</span></div><div class="schedule">
+<div class="slot"><span class="muted">周一、三、四、五</span><strong>18:30</strong><span class="muted">开始安排</span></div>
+<div class="slot"><span class="muted">周二</span><strong>21:00</strong><span class="muted">开始安排</span></div></div>
+<p class="muted">周末不预设固定时间，由你输入当天安排后重新制定计划。</p></section>
+<section class="card"><h2>今天的完成情况</h2><div class="row"><strong id="progressText">0 / 0 项完成</strong><span class="muted" id="percent">0%</span></div><div class="progress"><div class="bar" id="progressBar"></div></div><p class="muted" id="encourage">先完成一小步就很好。</p></section>
+<section class="card"><div class="row"><h2>提醒设置</h2><span class="pill" id="notifyStatus">未开启</span></div><button class="secondary" id="enableNotify">允许通知</button><p class="muted">初版仅在应用保持打开时检查提醒；后台或关闭后的准时提醒暂不保证。</p></section>
+<section class="card"><div class="row"><h2>今日任务</h2><button class="secondary" id="resetDay" style="padding:8px;font-size:12px">重置打卡</button></div><div id="tasks"></div><div class="actions"><button class="secondary" id="addStudy">＋ 添加学习</button><button class="secondary" id="addArt">＋ 添加绘画</button></div></section>
+<section class="card"><h2>周末 / 临时重新安排</h2><p class="muted">输入今天的空闲时间和目标，生成一份可编辑的计划草案。</p>
+<label>今天的空闲时间</label><input id="freeTime" placeholder="例如：上午 9:00-11:00，下午 15:00-17:00">
+<label>今天想完成的事情</label><textarea id="goals" placeholder="例如：复习高数一小时；练习素描45分钟；晚上有聚餐"></textarea>
+<div class="actions"><button id="makePlan">根据我的安排生成计划</button></div><p class="muted" id="planMessage"></p></section>
+<section class="card"><h2>快速添加任务</h2><label>任务名称</label><input id="taskTitle" placeholder="例如：练习透视基础">
+<div class="schedule"><div><label>类别</label><select id="taskType"><option>学习</option><option>绘画</option><option>其他</option></select></div><div><label>提醒时间</label><input id="taskTime" type="time" value="19:00"></div></div>
+<div class="actions"><button id="saveTask">添加到今日计划</button></div></section>
+<div class="notice">计划和打卡记录保存在当前手机浏览器本地。清除浏览器数据或更换设备可能导致记录丢失。本版本不需要 API 密钥，也不会上传你的计划。</div><footer>每日计划助手 · 初版</footer>
+</main><script src="app.js"></script></body></html>
